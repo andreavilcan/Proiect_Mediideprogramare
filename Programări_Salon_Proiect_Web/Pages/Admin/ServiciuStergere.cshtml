@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model Programări_Salon_Proiect_Web.Pages.Admin.ServiciuStergeModel
+@{
+    ViewData["Title"] = "Șterge serviciu";
+}
+
+<h2>Șterge serviciu</h2>
+
+@if (Model.Serviciu == null)
+{
+    <div class="alert alert-danger">Serviciul nu există.</div>
+    <a class="btn btn-secondary" asp-page="/Admin/Servicii">Înapoi</a>
+}
+else
+{
+    <div class="alert alert-warning">
+        Sigur vrei să ștergi serviciul: <strong>@Model.Serviciu.Nume</strong>?
+    </div>
+
+    <form method="post">
+        <input type="hidden" name="id" value="@Model.Serviciu.Id" />
+        <button type="submit" class="btn btn-danger">Da, șterge</button>
+        <a class="btn btn-secondary" asp-page="/Admin/Servicii">Renunță</a>
+    </form>
+}

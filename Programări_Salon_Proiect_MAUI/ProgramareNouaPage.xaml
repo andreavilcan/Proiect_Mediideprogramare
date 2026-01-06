@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Programări_Salon_Proiect_MAUI.ProgramareNouaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Programare nouă">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Alege serviciul" FontAttributes="Bold" />
+
+            <Picker
+                x:Name="ServiciiPicker"
+                Title="Selectează serviciul" />
+
+            <Label Text="Alege data" FontAttributes="Bold" />
+
+            <DatePicker
+                x:Name="DataPicker" />
+
+            <Label Text="Alege ora" FontAttributes="Bold" />
+
+            <TimePicker
+                x:Name="OraPicker" />
+
+            <Button
+                Text="Salvează programarea"
+                Clicked="OnSalveazaProgramareClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

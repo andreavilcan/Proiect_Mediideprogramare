@@ -1,0 +1,56 @@
+@page
+@model Programări_Salon_Proiect_Web.Pages.Client.ProgramarileMeleModel
+
+<h2>Programările mele</h2>
+
+@if (!string.IsNullOrEmpty(Model.Mesaj))
+{
+    <p style="color: red">@Model.Mesaj</p>
+}
+else if (Model.Programari == null || Model.Programari.Count == 0)
+{
+    <p>Nu ai nicio programare.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+            <th>Serviciu</th>
+            <th>Dată și oră</th>
+            <th>Durată (minute)</th>
+            <th>Preț (lei)</th>
+            <th class="text-center">Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Programari)
+        {
+            <tr>
+                <td>@p.Service.Nume</td>
+
+                <td>
+                    @p.DataOra.ToString("dd.MM.yyyy HH:mm")
+                </td>
+
+                <td>
+                    @p.Service.DurataMinute
+                </td>
+
+                <td>
+                    @p.Service.Pret
+                </td>
+
+                <td class="text-center">
+                    <form method="post" asp-page-handler="Sterge" asp-route-id="@p.Id">
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Sigur dorești să ștergi această programare?');">
+                            Șterge
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    </table>
+}

@@ -1,0 +1,75 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Acasă";
+}
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 75vh;
+        border-radius: 16px;
+        overflow: hidden;
+        background-image: url('/images/hero-salon.png');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.35);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        color: white;
+        padding: 48px;
+        max-width: 640px;
+    }
+
+    .hero-title {
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        opacity: .95;
+        margin-top: 12px;
+        margin-bottom: 22px;
+    }
+</style>
+
+<div class="hero mt-4">
+    <div class="hero-content">
+        <div class="hero-title">Hair salon</div>
+        <div class="hero-subtitle">
+            Alege serviciul dorit și rezervă rapid o programare.
+        </div>
+
+        <div class="d-flex gap-2">
+            @if (!User.IsInRole("Admin")){
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a class="btn btn-primary btn-lg" asp-page="/Client/ProgramareNoua">
+                    Programează-te
+                </a>
+                <a class="btn btn-outline-light btn-lg" asp-page="/Client/ProgramarileMele">Programările mele</a>
+            }
+            else
+            {
+                <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Programează-te
+                </button>
+                <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Programările mele
+                </button>
+            }
+            }
+        </div>
+    </div>
+</div>

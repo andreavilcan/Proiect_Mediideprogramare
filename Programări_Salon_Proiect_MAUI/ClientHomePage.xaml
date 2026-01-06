@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Programări_Salon_Proiect_MAUI.ClientHomePage"
+             Title="Client">
+
+    <Grid>
+        <!-- Fundal -->
+        <Image Source="salon_bg.jpg"
+               Aspect="AspectFill" />
+
+        <!-- Overlay (fade/dim) -->
+        <BoxView Color="Black" Opacity="0.45" />
+
+        <!-- Conținut -->
+        <VerticalStackLayout Padding="24"
+                             Spacing="18"
+                             VerticalOptions="Center">
+
+            <Label Text="Bine ai venit!"
+                   FontSize="32"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Programează-te"
+                    Clicked="OnProgrameazaClicked"
+                    FontSize="18" />
+
+            <Button Text="Programările mele"
+                    Clicked="OnProgramarileMeleClicked"
+                    FontSize="18" />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,6 @@
+@Programări_Salon_Proiect_API_HostAddress = http://localhost:5091
+
+GET {{Programări_Salon_Proiect_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

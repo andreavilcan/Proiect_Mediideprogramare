@@ -1,0 +1,36 @@
+@page
+@model Programări_Salon_Proiect_Web.Pages.Admin.ServiciiModel
+@{
+    ViewData["Title"] = "Admin servicii";
+}
+
+<h2>Admin servicii</h2>
+
+<p>
+    <a class="btn btn-success" asp-page="/Admin/ServiciuNou">+ Adaugă serviciu</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Preț</th>
+            <th>Durată (minute)</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model.Servicii)
+    {
+        <tr>
+            <td>@s.Nume</td>
+            <td>@s.Pret</td>
+            <td>@s.DurataMinute</td>
+            <td>
+                <a class="btn btn-primary btn-sm" asp-page="/Admin/ServiciuEdit" asp-route-id="@s.Id">Editează</a>
+                <a class="btn btn-danger btn-sm" asp-page="/Admin/ServiciuSterge" asp-route-id="@s.Id">Șterge</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

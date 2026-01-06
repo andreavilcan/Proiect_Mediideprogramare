@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model Programări_Salon_Proiect_Web.Pages.Admin.ServiciuEditModel
+@{
+    ViewData["Title"] = "Editează serviciu";
+}
+
+<h2>Editează serviciu</h2>
+
+@if (Model.Input == null)
+{
+    <div class="alert alert-danger">Serviciul nu există.</div>
+    <a class="btn btn-secondary" asp-page="/Admin/Servicii">Înapoi</a>
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Nume</label>
+            <input class="form-control" asp-for="Input.Nume" />
+            <span class="text-danger" asp-validation-for="Input.Nume"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Preț</label>
+            <input class="form-control" asp-for="Input.Pret" />
+            <span class="text-danger" asp-validation-for="Input.Pret"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Durată (minute)</label>
+            <input class="form-control" asp-for="Input.DurataMinute" />
+            <span class="text-danger" asp-validation-for="Input.DurataMinute"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvează</button>
+        <a class="btn btn-secondary" asp-page="/Admin/Servicii">Renunță</a>
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

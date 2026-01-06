@@ -1,0 +1,33 @@
+@page
+@model Programări_Salon_Proiect_Web.Pages.Client.ProgramareNouaModel
+@{
+    ViewData["Title"] = "Programare nouă";
+}
+
+<h2>Programare nouă</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Serviciu</label>
+        <select class="form-select" asp-for="Programare.ServiceId">
+            <option value="">-- alege serviciul --</option>
+            @foreach (var s in Model.Servicii)
+            {
+                <option value="@s.Id">@s.Nume (@s.Pret lei, @s.DurataMinute min)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data și ora</label>
+        <input class="form-control" type="datetime-local" asp-for="Programare.DataOra" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Observații</label>
+        <input class="form-control" asp-for="Programare.Observatii" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvează programarea</button>
+    <a class="btn btn-secondary" asp-page="/Client/Services">Înapoi</a>
+</form>

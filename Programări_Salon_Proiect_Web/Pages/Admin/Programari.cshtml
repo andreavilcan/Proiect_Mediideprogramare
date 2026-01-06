@@ -1,0 +1,29 @@
+@page
+@model Programări_Salon_Proiect_Web.Pages.Admin.ProgramariModel
+@{
+    ViewData["Title"] = "Programări (Admin)";
+}
+
+<h2>Programări (Admin)</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Telefon</th>
+            <th>Serviciu</th>
+            <th>Data și ora</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Programari)
+    {
+        <tr>
+            <td>@(p.Client?.Nume)</td>
+            <td>@(p.Client?.Telefon)</td>
+            <td>@(p.Service?.Nume)</td>
+            <td>@p.DataOra.ToString("dd.MM.yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>
